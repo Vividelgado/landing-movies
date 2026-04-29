@@ -1,0 +1,58 @@
+<nav class="navbar-cine">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand-cine" routerLink="/movies" (click)="closeMenu()">
+      <span class="brand-icon">&#9654;</span>
+      <span class="brand-text">CINE<span class="brand-accent">RESEÑAS</span></span>
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button class="hamburger" (click)="toggleMenu()" [class.open]="isMenuOpen" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Collapse menu -->
+    <div class="nav-collapse" [class.show]="isMenuOpen">
+      <ul class="nav-links">
+        <li>
+          <a routerLink="/movies" routerLinkActive="nav-active"
+             [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">
+            <i class="fas fa-home"></i> Inicio
+          </a>
+        </li>
+        <li class="has-dropdown">
+          <a class="dropdown-trigger">
+            <i class="fas fa-film"></i> Géneros
+            <i class="fas fa-chevron-down chevron"></i>
+          </a>
+          <div class="genre-dropdown">
+            @for (g of genres; track g) {
+            <a (click)="filterByGenre(g)" class="genre-item">
+              {{ g }}
+            </a>
+            }
+          </div>
+        </li>
+      </ul>
+
+      <!-- Search form -->
+      <form class="search-form" (ngSubmit)="onSearch()">
+        <div class="search-wrapper">
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            name="searchQuery"
+            placeholder="Buscar película o director..."
+            class="search-input"
+          />
+          <button type="submit" class="search-btn">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</nav>
+<div class="navbar-spacer"></div>

@@ -1,0 +1,81 @@
+<footer class="footer-cine">
+  <div class="container">
+    <div class="row footer-main">
+
+      <!-- Brand col -->
+      <div class="col-12 col-sm-6 col-md-4 footer-brand-col">
+        <a routerLink="/movies" class="footer-brand">
+          <span class="brand-icon">&#9654;</span>
+          CINE<span class="brand-accent">RESEÑAS</span>
+        </a>
+        <p class="footer-tagline">
+          Descubre, reseña y comparte tu amor por el cine. Tu comunidad cinéfila de confianza.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Facebook" class="social-btn"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+
+      <!-- Links col -->
+      <div class="col-6 col-sm-3 col-md-2 offset-md-1 footer-links-col">
+        <h6 class="footer-heading">Explorar</h6>
+        <ul class="footer-links">
+          <li><a routerLink="/movies">Todas las películas</a></li>
+          <li><a routerLink="/movies" [queryParams]="{genre: 'Acción'}">Acción</a></li>
+          <li><a routerLink="/movies" [queryParams]="{genre: 'Drama'}">Drama</a></li>
+          <li><a routerLink="/movies" [queryParams]="{genre: 'Thriller'}">Thriller</a></li>
+          <li><a routerLink="/movies" [queryParams]="{genre: 'Ciencia Ficción'}">Ciencia Ficción</a></li>
+        </ul>
+      </div>
+
+      <!-- Info col -->
+      <div class="col-6 col-sm-3 col-md-2 footer-links-col">
+        <h6 class="footer-heading">Info</h6>
+        <ul class="footer-links">
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Términos de uso</a></li>
+        </ul>
+      </div>
+
+      <!-- Rating legend col -->
+      <div class="col-12 col-md-3 footer-rating-col">
+        <h6 class="footer-heading">Nuestra escala</h6>
+        <div class="rating-legend">
+          <div class="rating-item">
+            <span class="stars-mini">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>Obra maestra</span>
+          </div>
+          <div class="rating-item">
+            <span class="stars-mini">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span>Muy recomendada</span>
+          </div>
+          <div class="rating-item">
+            <span class="stars-mini">&#9733;&#9733;&#9733;&#9734;&#9734;</span>
+            <span>Vale la pena</span>
+          </div>
+          <div class="rating-item">
+            <span class="stars-mini">&#9733;&#9733;&#9734;&#9734;&#9734;</span>
+            <span>Pasable</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">
+        &copy; {{ currentYear }} CineReseñas. Hecho con
+        <i class="fas fa-heart" style="color: var(--accent-red); font-size: 0.75rem;"></i>
+        para cinéfilos.
+      </p>
+      <p class="disclaimer">
+        Proyecto académico &mdash; Ucompensar · Desarrollo Frontend
+      </p>
+    </div>
+  </div>
+</footer>

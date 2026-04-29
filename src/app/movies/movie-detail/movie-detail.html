@@ -1,0 +1,298 @@
+@if (movie) {
+
+<!-- ══════════════════════════════════════
+     HERO — Backdrop + Poster + Info
+     ══════════════════════════════════════ -->
+<section class="detail-hero page-fade" [style.background-image]="'url(' + movie.backdrop + ')'">
+  <div class="detail-hero-overlay">
+    <div class="container">
+
+      <!-- Back button -->
+      <button class="back-btn" (click)="goBack()">
+        <i class="fas fa-arrow-left"></i> Volver
+      </button>
+
+      <div class="row align-items-end detail-hero-row">
+
+        <!-- Poster — col-4 mobile, col-sm-3, col-md-2 -->
+        <div class="col-4 col-sm-3 col-md-2">
+          <div class="detail-poster-wrap">
+            <img [src]="movie.poster" [alt]="movie.title" class="detail-poster"
+                 onerror="this.src='https://picsum.photos/300/450?grayscale'"/>
+          </div>
+        </div>
+
+        <!-- Info — resto del espacio -->
+        <div class="col-8 col-sm-9 col-md-10">
+          <div class="detail-info">
+            <div class="detail-genres">
+              @for (g of movie.genre; track g) {
+                <span class="badge-genre active">{{ g }}</span>
+              }
+            </div>
+            <h1 class="detail-title">{{ movie.title }}</h1>
+            <p class="detail-meta">
+              <span><i class="fas fa-calendar-alt"></i> {{ movie.year }}</span>
+              <span class="dot">&bull;</span>
+              <span><i class="fas fa-clock"></i> {{ formatDuration(movie.duration) }}</span>
+              <span class="dot">&bull;</span>
+              <span><i class="fas fa-video"></i> {{ movie.director }}</span>
+            </p>
+            <div class="detail-rating-row">
+              <div class="stars">
+                @for (s of getStars(movie.rating); track $index) {
+                  <span class="star" [class.filled]="s">&#9733;</span>
+                }
+              </div>
+              <span class="detail-score">{{ movie.rating }}<span class="detail-score-max">/10</span></span>
+              <span class="detail-comments-count">
+                <i class="fas fa-comments"></i> {{ movie.comments.length }} comentarios
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TABS: Sinopsis / Actores / Galería
+     ══════════════════════════════════════ -->
+<section class="detail-tabs-bar bg-section">
+  <div class="container">
+    <div class="tabs-nav">
+      <button class="tab-btn" [class.active]="activeTab === 'sinopsis'" (click)="setTab('sinopsis')">
+        <i class="fas fa-scroll"></i> Sinopsis & Reseña
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'actores'" (click)="setTab('actores')">
+        <i class="fas fa-users"></i> Actores
+      </button>
+      <button class="tab-btn" [class.active]="activeTab === 'galeria'" (click)="setTab('galeria')">
+        <i class="fas fa-images"></i> Galería
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TAB CONTENT
+     ══════════════════════════════════════ -->
+<section class="detail-content section-gap">
+  <div class="container">
+
+    <!-- SINOPSIS & RESEÑA -->
+    @if (activeTab === 'sinopsis') {
+    <div class="tab-panel page-fade">
+      <div class="row g-5">
+        <div class="col-12 col-md-8">
+          <h2 class="section-title">Sinopsis</h2>
+          <p class="synopsis-text">{{ movie.longSynopsis }}</p>
+
+          <h2 class="section-title mt-5">Reseña editorial</h2>
+          <blockquote class="review-blockquote">
+            <i class="fas fa-quote-left quote-icon"></i>
+            <p>{{ movie.review }}</p>
+            <footer class="review-footer">
+              <span>— Equipo CineReseñas</span>
+            </footer>
+          </blockquote>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="movie-data-card">
+            <h4 class="data-card-title">Ficha técnica</h4>
+            <div class="data-row">
+              <span class="data-label">Director</span>
+              <span class="data-value">{{ movie.director }}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Año</span>
+              <span class="data-value">{{ movie.year }}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Duración</span>
+              <span class="data-value">{{ formatDuration(movie.duration) }}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Géneros</span>
+              <span class="data-value">{{ movie.genre.join(', ') }}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Estreno</span>
+              <span class="data-value">{{ movie.releaseDate | date:'dd MMM yyyy':'':'es' }}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-label">Puntuación</span>
+              <span class="data-value text-yellow">&#9733; {{ movie.rating }}/10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+
+    <!-- ACTORES -->
+    @if (activeTab === 'actores') {
+    <div class="tab-panel page-fade">
+      <h2 class="section-title mb-4">Reparto principal</h2>
+      <div class="row g-3">
+        @for (actor of movie.actors; track actor.name) {
+          <div class="col-6 col-sm-4 col-md-3">
+            <div class="actor-card">
+              <div class="actor-photo-wrap">
+                <img [src]="actor.photo" [alt]="actor.name" class="actor-photo"
+                     onerror="this.src='https://picsum.photos/100/100?grayscale'"/>
+              </div>
+              <div class="actor-info">
+                <p class="actor-name">{{ actor.name }}</p>
+                <p class="actor-character">{{ actor.character }}</p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+    }
+
+    <!-- GALERÍA -->
+    @if (activeTab === 'galeria') {
+    <div class="tab-panel page-fade">
+      <h2 class="section-title mb-4">Galería de fotos</h2>
+      <div class="row g-3">
+        @for (photo of movie.photos; track photo) {
+          <div class="col-12 col-sm-6 col-md-6">
+            <div class="gallery-item">
+              <img [src]="photo" [alt]="movie.title" class="gallery-img"
+                   onerror="this.src='https://picsum.photos/800/450?grayscale'"/>
+              <div class="gallery-overlay">
+                <i class="fas fa-expand"></i>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+    }
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     COMENTARIOS
+     ══════════════════════════════════════ -->
+<section class="comments-section bg-section section-gap">
+  <div class="container">
+
+    <div class="row g-5">
+
+      <!-- Comentarios existentes -->
+      <div class="col-12 col-md-7">
+        <h2 class="section-title mb-4">
+          Comentarios <span class="comments-count-badge">{{ movie.comments.length }}</span>
+        </h2>
+
+        @if (movie.comments.length > 0) {
+          <div class="comments-list">
+            @for (comment of movie.comments; track comment.id) {
+              <article class="comment-card">
+                <div class="comment-header">
+                  <img [src]="comment.avatar" [alt]="comment.author" class="comment-avatar"
+                       onerror="this.src='https://picsum.photos/40/40?grayscale'"/>
+                  <div class="comment-meta">
+                    <span class="comment-author">{{ comment.author }}</span>
+                    <span class="comment-date">{{ comment.date | date:'dd MMM yyyy':'':'es' }}</span>
+                  </div>
+                  <div class="comment-stars">
+                    @for (s of getStars(comment.rating); track $index) {
+                      <span class="star" [class.filled]="s" style="font-size: 0.75rem;">&#9733;</span>
+                    }
+                  </div>
+                </div>
+                <p class="comment-text">{{ comment.text }}</p>
+              </article>
+            }
+          </div>
+        } @else {
+          <p class="no-comments">Sé el primero en comentar esta película.</p>
+        }
+      </div>
+
+      <!-- Formulario nuevo comentario -->
+      <div class="col-12 col-md-5">
+        <div class="comment-form-card">
+          <h3 class="form-title"><i class="fas fa-pen"></i> Deja tu opinión</h3>
+
+          @if (commentSent) {
+            <div class="success-msg">
+              <i class="fas fa-check-circle"></i> ¡Comentario publicado con éxito!
+            </div>
+          }
+
+          <form (ngSubmit)="submitComment()" #commentForm="ngForm">
+            <div class="form-group-cine">
+              <label class="form-label-cine">Tu nombre</label>
+              <input
+                type="text"
+                [(ngModel)]="newComment.author"
+                name="author"
+                required
+                maxlength="60"
+                placeholder="¿Cómo te llamas?"
+                class="form-control-dark"
+              />
+            </div>
+
+            <div class="form-group-cine">
+              <label class="form-label-cine">Puntuación</label>
+              <div class="rating-input">
+                @for (n of [1,2,3,4,5]; track n) {
+                  <span
+                    class="rating-star"
+                    [class.active]="n <= (hoverRating || newComment.rating)"
+                    (mouseenter)="hoverRating = n"
+                    (mouseleave)="hoverRating = 0"
+                    (click)="setRating(n)"
+                  >&#9733;</span>
+                }
+                <span class="rating-label">{{ newComment.rating }}/5</span>
+              </div>
+            </div>
+
+            <div class="form-group-cine">
+              <label class="form-label-cine">Tu comentario</label>
+              <textarea
+                [(ngModel)]="newComment.text"
+                name="text"
+                required
+                minlength="10"
+                maxlength="500"
+                rows="4"
+                placeholder="¿Qué te pareció la película?"
+                class="form-control-dark"
+              ></textarea>
+              <small class="char-count">{{ newComment.text.length }}/500</small>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-cine-red w-100"
+              [disabled]="!newComment.author.trim() || !newComment.text.trim()"
+            >
+              <i class="fas fa-paper-plane"></i> Publicar comentario
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+} @else {
+  <!-- Loading / 404 -->
+  <div class="loading-state">
+    <div class="spinner-cine"></div>
+    <p>Cargando película...</p>
+  </div>
+}

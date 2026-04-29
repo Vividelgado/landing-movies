@@ -1,0 +1,175 @@
+<!-- ══════════════════════════════════════
+     HERO — Película destacada
+     ══════════════════════════════════════ -->
+@if (featuredMovie && !hasActiveFilter()) {
+<section class="hero-section page-fade" [style.background-image]="'url(' + featuredMovie.backdrop + ')'">
+  <div class="hero-overlay">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-genres">
+          @for (g of featuredMovie.genre.slice(0,2); track g) {
+            <span class="badge-genre active">{{ g }}</span>
+          }
+        </div>
+        <h1 class="hero-title">{{ featuredMovie.title }}</h1>
+        <p class="hero-meta">
+          <span>{{ featuredMovie.year }}</span>
+          <span class="dot">&bull;</span>
+          <span>{{ featuredMovie.director }}</span>
+          <span class="dot">&bull;</span>
+          <span>{{ formatDuration(featuredMovie.duration) }}</span>
+        </p>
+        <p class="hero-synopsis">{{ featuredMovie.synopsis }}</p>
+        <div class="hero-rating">
+          <div class="stars">
+            @for (s of getStars(featuredMovie.rating); track $index) {
+              <span class="star" [class.filled]="s">&#9733;</span>
+            }
+          </div>
+          <span class="rating-number">{{ featuredMovie.rating }}/10</span>
+        </div>
+        <div class="hero-actions">
+          <a [routerLink]="['/movies', featuredMovie.id]" class="btn-cine-red">
+            <i class="fas fa-play"></i> Ver Reseña
+          </a>
+          <a [routerLink]="['/movies', featuredMovie.id]" class="btn-cine-outline">
+            <i class="fas fa-info-circle"></i> Más Info
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}
+
+<!-- ══════════════════════════════════════
+     FILTROS Y BUSCADOR
+     ══════════════════════════════════════ -->
+<section class="filters-section">
+  <div class="container">
+    <div class="filters-bar">
+
+      <!-- Búsqueda -->
+      <div class="filter-search">
+        <div class="search-wrapper-inline">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            (input)="applyFilters()"
+            placeholder="Buscar película o director..."
+            class="form-control-dark search-inline"
+          />
+        </div>
+      </div>
+
+      <!-- Género -->
+      <div class="filter-select">
+        <select [(ngModel)]="selectedGenre" (change)="applyFilters()" class="form-control-dark">
+          <option value="">Todos los géneros</option>
+          @for (g of genres; track g) {
+            <option [value]="g">{{ g }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Año -->
+      <div class="filter-select">
+        <select [(ngModel)]="selectedYear" (change)="applyFilters()" class="form-control-dark">
+          <option value="">Todos los años</option>
+          @for (y of years; track y) {
+            <option [value]="y">{{ y }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Limpiar filtros -->
+      @if (hasActiveFilter()) {
+        <button class="btn-cine-ghost clear-btn" (click)="clearFilters()">
+          <i class="fas fa-times"></i> Limpiar
+        </button>
+      }
+
+    </div>
+
+    <!-- Resultado count -->
+    <p class="results-count">
+      @if (hasActiveFilter()) {
+        <span><strong class="text-red">{{ filteredMovies.length }}</strong> resultado(s) encontrado(s)</span>
+      } @else {
+        <span>{{ filteredMovies.length }} películas</span>
+      }
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     LISTADO DE PELÍCULAS
+     ══════════════════════════════════════ -->
+<section class="movies-section section-gap">
+  <div class="container">
+
+    @if (filteredMovies.length > 0) {
+      <div class="row g-4">
+        @for (movie of filteredMovies; track movie.id) {
+          <div class="col-12 col-sm-6 col-md-4">
+            <article class="movie-card" [routerLink]="['/movies', movie.id]">
+
+              <!-- Poster -->
+              <div class="card-poster-wrap">
+                <img [src]="movie.poster" [alt]="movie.title" class="card-poster"
+                     loading="lazy" onerror="this.src='https://picsum.photos/300/450?grayscale'"/>
+                <div class="card-overlay">
+                  <a [routerLink]="['/movies', movie.id]" class="overlay-btn">
+                    <i class="fas fa-play"></i>
+                  </a>
+                </div>
+                <div class="card-rating-badge">
+                  <i class="fas fa-star"></i> {{ movie.rating }}
+                </div>
+              </div>
+
+              <!-- Info -->
+              <div class="card-body-cine">
+                <div class="card-genres">
+                  @for (g of movie.genre.slice(0, 2); track g) {
+                    <span class="badge-genre">{{ g }}</span>
+                  }
+                </div>
+                <h3 class="card-title">{{ movie.title }}</h3>
+                <p class="card-meta">
+                  <span>{{ movie.year }}</span>
+                  <span class="dot">&bull;</span>
+                  <span>{{ formatDuration(movie.duration) }}</span>
+                </p>
+                <p class="card-synopsis">{{ movie.synopsis }}</p>
+                <div class="card-footer-cine">
+                  <div class="stars">
+                    @for (s of getStars(movie.rating); track $index) {
+                      <span class="star" [class.filled]="s">&#9733;</span>
+                    }
+                  </div>
+                  <a [routerLink]="['/movies', movie.id]" class="card-link">
+                    Ver detalle <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+
+            </article>
+          </div>
+        }
+      </div>
+    } @else {
+      <!-- Estado vacío -->
+      <div class="empty-state">
+        <i class="fas fa-film empty-icon"></i>
+        <h3>No se encontraron películas</h3>
+        <p>Prueba con otros filtros o términos de búsqueda.</p>
+        <button class="btn-cine-red" (click)="clearFilters()">
+          <i class="fas fa-redo"></i> Ver todas
+        </button>
+      </div>
+    }
+
+  </div>
+</section>
